@@ -1546,6 +1546,106 @@
       .snapshot-area { gap: 8px; padding: 11px; }
       .snapshot-area-label { font-size: .69rem; }
     }
+
+    /* First-screen category chooser: all eight areas are visible before any action cards. */
+    .category-browser {
+      margin: 0 0 15px;
+      padding: clamp(18px, 3vw, 29px);
+      border-top: 6px solid var(--chambers-gold);
+    }
+    .category-browser[hidden] { display: none !important; }
+    .category-browser-heading {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 18px; flex-wrap: wrap; margin-bottom: 22px;
+    }
+    .category-browser-eyebrow {
+      font-size: .75rem; color: var(--chambers-gold-dark);
+      text-transform: uppercase; letter-spacing: .12em; font-weight: 900;
+    }
+    .category-browser-heading h2 {
+      margin-top: 5px; color: var(--chambers-blue);
+      font-size: clamp(1.5rem, 2.65vw, 2rem); line-height: 1.18;
+    }
+    .category-browser-heading p:last-child {
+      margin-top: 8px; color: var(--muted); font-size: .94rem;
+    }
+    .category-browser-buttons { display: flex; flex-wrap: wrap; gap: 9px; }
+    .category-browser-grid {
+      display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 11px;
+    }
+    .category-browser-card {
+      display: flex; flex-direction: column; align-items: stretch;
+      min-width: 0; min-height: 161px; padding: 16px;
+      border: 1px solid var(--border); border-top: 5px solid var(--category-accent);
+      background: #f8fafc; color: var(--text);
+      border-radius: 5px; cursor: pointer;
+      font-family: inherit; text-align: left;
+      transition: background 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    }
+    .category-browser-card:hover, .category-browser-card:focus-visible {
+      background: white; box-shadow: 0 8px 20px rgba(13,62,118,.1);
+      transform: translateY(-1px);
+    }
+    .category-browser-card[aria-pressed="true"] {
+      border-color: var(--category-accent);
+      background: #fff; box-shadow: inset 0 0 0 1px var(--category-accent);
+    }
+    .category-browser-meta {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 7px; color: var(--muted); font-size: .74rem; font-weight: 900;
+    }
+    .category-browser-number { color: var(--category-accent); font-size: .91rem; }
+    .category-browser-card strong {
+      margin-top: 12px; font-size: 1.02rem; line-height: 1.25;
+      color: var(--chambers-blue);
+    }
+    .category-browser-description {
+      display: block; margin-top: 5px;
+      color: var(--muted); font-size: .8rem; line-height: 1.4;
+    }
+    .category-browser-progress {
+      display: block; margin-top: auto; padding-top: 11px;
+      font-size: .76rem; font-weight: 900; color: var(--chambers-blue);
+    }
+    .category-browser-result {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+      justify-content: space-between; padding: 14px 17px; margin: 0 0 13px;
+      border: 1px solid var(--border); border-left: 5px solid var(--chambers-gold);
+      background: var(--surface); color: var(--chambers-blue);
+      font-size: .9rem; font-weight: 900;
+    }
+    .category-browser-result .btn { font-size: .78rem; padding: 8px 12px; }
+    .category-browser-start {
+      border: 1px dashed var(--border); padding: 24px 20px; margin: 0 0 12px;
+      text-align: center; background: var(--surface); color: var(--muted);
+    }
+    .category-browser-start strong { color: var(--chambers-blue); }
+    .category-browser-start p { margin-top: 5px; font-size: .91rem; }
+    @media (max-width: 1040px) {
+      .category-browser-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .category-browser-card { min-height: 140px; }
+    }
+    @media (max-width: 560px) {
+      .category-browser { padding: 17px 13px; }
+      .category-browser-heading { align-items: stretch; }
+      .category-browser-buttons { width: 100%; }
+      .category-browser-buttons .btn { flex: 1 1 auto; text-align: center; }
+      .category-browser-grid { gap: 8px; }
+      .category-browser-card { padding: 13px 11px; min-height: 149px; }
+      .category-browser-card strong { font-size: .88rem; margin-top: 10px; }
+      .category-browser-description { font-size: .72rem; }
+      .category-browser-meta { font-size: .69rem; }
+      .category-browser-progress { font-size: .7rem; }
+    }
+    @media (max-width: 355px) {
+      .category-browser-grid { grid-template-columns: 1fr; }
+      .category-browser-card { min-height: 114px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .category-browser-card { transition: none; }
+      .category-browser-card:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -1669,6 +1769,21 @@
         <button class="btn btn-clear" type="button" id="clearSelectionsBtn" disabled>Clear plan</button>
       </div>
     </header>
+
+    <section class="panel category-browser" id="categoryBrowser" aria-labelledby="categoryBrowserTitle">
+      <div class="category-browser-heading">
+        <div>
+          <p class="category-browser-eyebrow">Start exploring</p>
+          <h2 id="categoryBrowserTitle">Explore all eight sustainability areas</h2>
+          <p>Choose a topic to see its suggested actions, or browse all the ideas together.</p>
+        </div>
+        <div class="category-browser-buttons">
+          <button class="btn btn-primary" type="button" id="browseEveryActionBtn">Browse all actions</button>
+          <button class="btn" type="button" id="openMyPlanBtn">My action plan</button>
+        </div>
+      </div>
+      <div class="category-browser-grid" id="categoryBrowserGrid" role="group" aria-label="Choose one of eight sustainability areas"></div>
+    </section>
 
     <section class="backup-panel" aria-labelledby="backupHeading">
       <h2 id="backupHeading">Your work saves automatically</h2>
@@ -1862,7 +1977,8 @@
     </section>
 
     <section class="tab-panel active" id="panel-actions">
-      <div id="actionsContainer"></div>
+      <div id="categoryBrowseResult" class="category-browser-result" role="status" aria-live="polite" hidden></div>
+      <div id="actionsContainer" tabindex="-1" aria-label="Sustainability action suggestions"></div>
     </section>
 
     <section class="tab-panel" id="panel-plan">
@@ -1910,6 +2026,18 @@
       'Community collaboration': '#d8a20b',
       'Leadership and integrity': '#0d3e76'
     };
+    const CATEGORY_DESCRIPTIONS = {
+      "Health and well-being": "Staff health, support and wellbeing",
+      "Equality and diversity": "Fairness, access and inclusion",
+      "Well-rounded workplaces": "Learning, culture and good work",
+      "Conscious consumption": "Waste, resources and purchasing",
+      "Protecting the planet": "Climate, energy and nature",
+      "Implementing innovation": "New ideas and practical improvements",
+      "Community collaboration": "Local connections and partnerships",
+      "Leadership and integrity": "Responsible leadership and decisions"
+};
+    // Category browsing is a temporary view choice, not stored with business data.
+    let actionListOpened = false;
     const STORAGE_KEY = 'sdg-toolkit-checklist-v2';
     const LEGACY_STORAGE_KEY = 'sdg-action-planner-v1';
     const PROGRESS_FILE_FORMAT = 'chambers-ireland-business-sustainability-action-planner';
@@ -2070,8 +2198,74 @@
         .includes(term);
     }
 
+    function renderCategoryBrowser(){
+  const grid=document.getElementById('categoryBrowserGrid');
+  const categories=Object.keys(CATEGORY_COLOURS);
+  grid.innerHTML=categories.map((category,index)=>{
+    const actions=ACTIONS.filter(action=>action.category===category);
+    const selected=actions.filter(action=>ACTIVE_STATUSES.includes(state.statuses[action.id])).length;
+    const isActive=actionListOpened && state.category===category;
+    return `
+      <button type="button" class="category-browser-card"
+        style="--category-accent:${CATEGORY_COLOURS[category]}"
+        data-area="${escapeHtml(category)}" aria-pressed="${isActive}"
+        aria-label="${escapeHtml(category)}: ${actions.length} suggestions, ${selected} in your plan">
+        <span class="category-browser-meta"><span class="category-browser-number">${String(index+1).padStart(2,'0')}</span><span>${actions.length} ideas</span></span>
+        <strong>${escapeHtml(category)}</strong>
+        <span class="category-browser-description">${escapeHtml(CATEGORY_DESCRIPTIONS[category] || '')}</span>
+        <span class="category-browser-progress">${selected ? selected + ' in your plan' : 'Explore area'}</span>
+      </button>
+    `;
+  }).join('');
+  grid.querySelectorAll('[data-area]').forEach(button=>{
+    button.addEventListener('click',()=>selectBrowseArea(button.dataset.area));
+  });
+  document.getElementById('browseEveryActionBtn').textContent='Browse all '+ACTIONS.length+' ideas';
+}
+
+    function selectBrowseArea(area){
+  actionListOpened=true;
+  state.category=area;
+  state.search='';
+  state.statusFilter='';
+  document.getElementById('categoryFilter').value=area;
+  document.getElementById('searchInput').value='';
+  document.getElementById('statusFilter').value='';
+  renderCategoryBrowser();
+  renderActions();
+  const target=document.getElementById('actionsContainer');
+  target.scrollIntoView({behavior:'smooth',block:'start'});
+  target.focus({preventScroll:true});
+}
+
+    function updateBrowseResult(){
+  const status=document.getElementById('categoryBrowseResult');
+  if(!actionListOpened){
+    status.hidden=true;
+    status.innerHTML='';
+    return;
+  }
+  const count=ACTIONS.filter(actionMatches).length;
+  const title=state.category ? state.category : 'All sustainability areas';
+  status.hidden=false;
+  status.innerHTML=`
+    <span>${escapeHtml(title)} &middot; ${count} suggested action${count===1?'':'s'}</span>
+    <button type="button" class="btn" id="chooseAnotherAreaBtn">Choose another area</button>
+  `;
+  status.querySelector('button').addEventListener('click',()=>{
+    document.getElementById('categoryBrowser').scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('categoryBrowserTitle').setAttribute('tabindex','-1');
+    document.getElementById('categoryBrowserTitle').focus({preventScroll:true});
+  });
+}
+
     function renderActions() {
       const container = document.getElementById('actionsContainer');
+      updateBrowseResult();
+      if (!actionListOpened && !state.category && !state.search.trim() && !state.statusFilter) {
+        container.innerHTML = '<div class="category-browser-start"><strong>Where would you like to begin?</strong><p>Choose any of the eight areas above to explore its ideas, or select Browse all actions.</p></div>';
+        return;
+      }
       const filtered = ACTIONS.filter(actionMatches);
 
       if (!filtered.length) {
@@ -2340,6 +2534,7 @@
 
     function renderAll() {
       renderStats();
+      renderCategoryBrowser();
       renderActions();
       renderPlan();
     }
@@ -2651,22 +2846,35 @@
       });
 
       document.getElementById('searchInput').addEventListener('input', event => {
+        actionListOpened = true;
         state.search = event.target.value;
         renderActions();
       });
 
       document.getElementById('categoryFilter').addEventListener('change', event => {
+        actionListOpened = true;
         state.category = event.target.value;
+        renderCategoryBrowser();
         renderActions();
       });
 
       document.getElementById('statusFilter').addEventListener('change', event => {
+        actionListOpened = true;
         state.statusFilter = event.target.value;
         renderActions();
       });
 
+      document.getElementById('browseEveryActionBtn').addEventListener('click', () => selectBrowseArea(''));
+      document.getElementById('openMyPlanBtn').addEventListener('click', () => {
+        const planTab = document.querySelector('.tab-btn[data-tab="plan"]');
+        planTab.click();
+        document.getElementById('panel-plan').scrollIntoView({behavior:'smooth',block:'start'});
+        planTab.focus({preventScroll:true});
+      });
+
       document.querySelectorAll('.tab-btn').forEach(button => {
         button.addEventListener('click', () => {
+          document.getElementById('categoryBrowser').hidden = button.dataset.tab !== 'actions';
           document.querySelectorAll('.tab-btn').forEach(tab => tab.classList.remove('active'));
           document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
           button.classList.add('active');
