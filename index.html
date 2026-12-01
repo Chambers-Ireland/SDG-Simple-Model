@@ -1333,6 +1333,81 @@
       .action-card, .btn { transition: none; }
       .action-card:hover { transform: none; }
     }
+
+    /* A welcoming front door that does not change the action planner itself. */
+    .landing-page { min-height: calc(100vh - 9px); padding: 16px 20px 40px; background: #f3f5f7; }
+    .landing-page[hidden], .container[hidden] { display: none !important; }
+    .landing-shell { width: min(1160px, 100%); margin: 0 auto; }
+    .landing-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .landing-logo { display: block; width: 212px; height: 72px; }
+    .landing-logo img { width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+    .landing-header-nav { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .landing-header-nav a { color: var(--chambers-blue); font-size: .91rem; font-weight: 900; text-underline-offset: 3px; }
+    .landing-hero { display: grid; grid-template-columns: 1.18fr .82fr; background: var(--chambers-blue); color: white; border-top: 6px solid var(--chambers-gold); box-shadow: 0 18px 40px rgba(8,43,85,.13); }
+    .landing-hero-copy { padding: clamp(28px,5vw,62px); }
+    .landing-kicker { color: #f6d880; font-size: .79rem; font-weight: 900; text-transform: uppercase; letter-spacing: .13em; }
+    .landing-hero h1 { margin-top: 17px; max-width: 650px; color: white; font-size: clamp(2.45rem,4.9vw,4.25rem); line-height: 1.05; letter-spacing: -.032em; text-transform: none; }
+    .landing-hero-lead { max-width: 610px; margin-top: 20px; font-size: clamp(1.04rem,1.65vw,1.2rem); line-height: 1.65; color: #eef5fc; }
+    .landing-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+    .landing-hero .landing-start { background: white; color: var(--chambers-blue); border-color: white; font-size: .98rem; padding: 14px 22px; }
+    .landing-hero .landing-start:hover { background: #fff4d5; border-color: #fff4d5; color: var(--chambers-blue); }
+    .landing-hero .landing-continue { background: transparent; color: white; border: 1px solid #a2bdd6; padding: 14px 18px; font-size: .93rem; }
+    .landing-hero .landing-continue:hover { border-color: white; background: rgba(255,255,255,.12); color: white; }
+    .landing-fineprint { margin-top: 16px; color: #d8e7f6; font-size: .84rem; }
+    .landing-hero-aside { display: flex; flex-direction: column; justify-content: center; padding: clamp(26px,4.2vw,52px); background: linear-gradient(150deg,#184e86 0%,#082b55 100%); border-left: 1px solid rgba(255,255,255,.16); }
+    .landing-example-card { padding: 28px; background: white; color: var(--text); border-left: 6px solid var(--chambers-gold); box-shadow: 0 15px 34px rgba(0,0,0,.12); }
+    .landing-example-label { color: var(--chambers-blue); text-transform: uppercase; letter-spacing: .08em; font-weight: 900; font-size: .76rem; }
+    .landing-example-card h2 { color: var(--chambers-blue); font-size: 1.55rem; line-height: 1.2; margin-top: 10px; }
+    .landing-example-card p { color: var(--muted); margin-top: 9px; font-size: .92rem; }
+    .landing-example-card ul { list-style: none; margin: 16px 0 0; padding: 0; }
+    .landing-example-card li { border-top: 1px solid var(--border); padding: 10px 0; font-size: .91rem; font-weight: 700; }
+    .landing-example-card li::before { content: "✓"; color: #39721b; margin-right: 10px; font-weight: 900; }
+    .landing-section { padding: 46px 0 10px; }
+    .landing-section-head { max-width: 750px; margin-bottom: 23px; }
+    .landing-section-kicker { color: var(--chambers-gold-dark); font-weight: 900; text-transform: uppercase; letter-spacing: .11em; font-size: .77rem; }
+    .landing-section h2 { margin-top: 7px; color: var(--chambers-blue); font-size: clamp(1.8rem,3vw,2.4rem); line-height: 1.2; }
+    .landing-section-head p:last-child { color: var(--muted); margin-top: 9px; font-size: 1rem; }
+    .landing-benefit-grid, .landing-steps-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+    .landing-benefit { background: white; border: 1px solid var(--border); border-top: 5px solid var(--chambers-gold); padding: 25px; }
+    .landing-benefit:nth-child(2) { border-top-color: var(--teal); }
+    .landing-benefit:nth-child(3) { border-top-color: var(--bright-blue); }
+    .landing-benefit-num { color: var(--chambers-gold-dark); font-weight: 900; font-size: .85rem; letter-spacing: .08em; }
+    .landing-benefit h3 { color: var(--chambers-blue); margin-top: 12px; font-size: 1.23rem; line-height: 1.25; }
+    .landing-benefit p { color: var(--muted); margin-top: 11px; font-size: .95rem; }
+    .landing-steps-grid { gap: 10px; }
+    .landing-step { display: flex; gap: 12px; padding: 20px; background: #eaf0f6; align-items: flex-start; }
+    .landing-step-num { display: grid; place-items: center; flex: 0 0 34px; height: 34px; background: var(--chambers-blue); color: white; font-weight: 900; }
+    .landing-step strong { display: block; color: var(--chambers-blue); font-size: .99rem; }
+    .landing-step p { margin-top: 5px; color: #4d6074; font-size: .89rem; }
+    .landing-faq { border-top: 1px solid var(--border); }
+    .landing-faq details { padding: 17px 4px; border-bottom: 1px solid var(--border); }
+    .landing-faq summary { cursor: pointer; color: var(--chambers-blue); font-weight: 900; }
+    .landing-faq details p { max-width: 840px; margin-top: 9px; color: var(--muted); font-size: .94rem; }
+    .landing-cta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 42px; padding: 27px 30px; border-left: 6px solid var(--chambers-gold); background: #e7eef6; }
+    .landing-cta h2 { margin: 0; color: var(--chambers-blue); font-size: 1.45rem; }
+    .landing-cta p { margin-top: 5px; color: var(--muted); }
+    .landing-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-top: 27px; color: var(--muted); font-size: .83rem; }
+    .landing-footer a { color: var(--chambers-blue); font-weight: 900; }
+    @media (max-width: 900px) {
+      .landing-hero { grid-template-columns: 1fr; }
+      .landing-hero-aside { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); }
+      .landing-example-card { max-width: 600px; }
+    }
+    @media (max-width: 680px) {
+      .landing-page { padding: 12px 12px 30px; }
+      .landing-header { gap: 8px; }
+      .landing-logo { width: 174px; height: 64px; }
+      .landing-header-nav a { font-size: .85rem; }
+      .landing-hero-copy { padding: 29px 22px 34px; }
+      .landing-hero h1 { font-size: clamp(2.15rem,8.8vw,3.3rem); }
+      .landing-hero-aside { padding: 20px; }
+      .landing-example-card { padding: 22px; }
+      .landing-hero-actions, .landing-hero-actions .btn { width: 100%; }
+      .landing-hero-actions .btn { text-align: center; }
+      .landing-section { padding-top: 34px; }
+      .landing-benefit-grid, .landing-steps-grid { grid-template-columns: 1fr; }
+      .landing-cta { padding: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -1340,12 +1415,107 @@
     <span></span><span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span>
   </div>
-  <main class="container">
+
+  <main id="landingPage" class="landing-page">
+    <div class="landing-shell">
+      <header class="landing-header">
+        <a href="https://chambers.ie/" target="_blank" rel="noopener" class="landing-logo" aria-label="Visit Chambers Ireland">
+          <img src="assets/chambers-ireland-logo-hq.png" alt="Chambers Ireland">
+        </a>
+        <nav class="landing-header-nav" aria-label="About the planner">
+          <a href="#why-use-planner">Why use it?</a>
+          <a href="#landingHow">How it works</a>
+        </nav>
+      </header>
+      <section class="landing-hero" aria-labelledby="landingTitle">
+        <div class="landing-hero-copy">
+          <p class="landing-kicker">Chambers Ireland · Business sustainability</p>
+          <h1 id="landingTitle">Make sustainability work for your business.</h1>
+          <p class="landing-hero-lead">You may already be taking positive steps without even realising it. See what you're doing well, explore practical improvements and build a sustainability action plan that works for your business.</p>
+          <div class="landing-hero-actions">
+            <button type="button" class="btn landing-start" data-open-planner>Start your action plan</button>
+            <button type="button" class="btn landing-continue" id="continuePlannerBtn">Open an existing plan</button>
+          </div>
+          <p class="landing-fineprint">Free to use · No account needed · Work at your own pace</p>
+        </div>
+        <aside class="landing-hero-aside" aria-label="Examples of everyday sustainability actions">
+          <div class="landing-example-card">
+            <p class="landing-example-label">A practical starting point</p>
+            <h2>Sustainability is more than the environment.</h2>
+            <p>It can include the everyday decisions your business already makes, such as:</p>
+            <ul>
+              <li>Reducing waste and energy use</li>
+              <li>Supporting staff wellbeing</li>
+              <li>Working with local suppliers</li>
+              <li>Making your workplace more inclusive</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+      <section class="landing-section" id="why-use-planner" aria-labelledby="landingWhyTitle">
+        <div class="landing-section-head">
+          <p class="landing-section-kicker">Why use the planner?</p>
+          <h2 id="landingWhyTitle">Turn what you're doing into a clear plan.</h2>
+          <p>Whether you're just starting or already making changes, this tool helps you move from ideas to action.</p>
+        </div>
+        <div class="landing-benefit-grid">
+          <article class="landing-benefit">
+            <span class="landing-benefit-num">01 / RECOGNISE</span>
+            <h3>See where you stand</h3>
+            <p>Identify actions you've already taken, including positive steps that might otherwise go unrecognised.</p>
+          </article>
+          <article class="landing-benefit">
+            <span class="landing-benefit-num">02 / EXPLORE</span>
+            <h3>Find practical improvements</h3>
+            <p>Browse suggested actions across the workplace, environment and community. Choose only what makes sense for you.</p>
+          </article>
+          <article class="landing-benefit">
+            <span class="landing-benefit-num">03 / PLAN</span>
+            <h3>Create something useful</h3>
+            <p>Build an action plan, keep track of progress and download a PDF you can use or share within your business.</p>
+          </article>
+        </div>
+      </section>
+      <section class="landing-section" id="landingHow" aria-labelledby="landingHowTitle">
+        <div class="landing-section-head">
+          <p class="landing-section-kicker">Simple from the start</p>
+          <h2 id="landingHowTitle">How it works</h2>
+        </div>
+        <div class="landing-steps-grid">
+          <div class="landing-step"><span class="landing-step-num">1</span><div><strong>Browse the suggestions</strong><p>Explore the available actions and select those relevant to your business.</p></div></div>
+          <div class="landing-step"><span class="landing-step-num">2</span><div><strong>Record where you are</strong><p>Mark actions as considering, to do, in progress or done.</p></div></div>
+          <div class="landing-step"><span class="landing-step-num">3</span><div><strong>Build and save your plan</strong><p>Review your selected actions, download a PDF and save an editable backup to return to later.</p></div></div>
+        </div>
+      </section>
+      <section class="landing-section" aria-labelledby="landingFaqTitle">
+        <div class="landing-section-head">
+          <p class="landing-section-kicker">Good to know</p>
+          <h2 id="landingFaqTitle">Frequently asked questions</h2>
+        </div>
+        <div class="landing-faq">
+          <details><summary>Do I need sustainability expertise?</summary><p>No. The planner is designed to help businesses get started with practical actions. You choose what is relevant and how much detail to include.</p></details>
+          <details><summary>Do I have to complete every suggested action?</summary><p>Not at all. The suggestions are guidance, not a checklist you must complete. Select the actions that suit your business.</p></details>
+          <details><summary>Can I save my work and return later?</summary><p>Yes. Your work saves in this browser on this device. You can also download an editable backup and open it later or on another device. A PDF is for sharing or printing, not reopening your work.</p></details>
+          <details><summary>Is this an audit or certification?</summary><p>No. It is a voluntary planning tool to help you recognise progress and identify practical next steps. It does not certify your business.</p></details>
+        </div>
+      </section>
+      <div class="landing-cta">
+        <div><h2>Ready to get started?</h2><p>Begin with what your business already does well.</p></div>
+        <button type="button" class="btn btn-primary" data-open-planner>Start your action plan</button>
+      </div>
+      <footer class="landing-footer">
+        <span>Chambers Ireland · Business Sustainability Action Planner</span>
+        <span><a href="https://chambers.ie/wp-content/uploads/2022/11/Chambers-Ireland-SDG-Toolkit-for-Business-2021-2.pdf" target="_blank" rel="noopener">Read the SDG Toolkit</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy &amp; cookies</a></span>
+      </footer>
+    </div>
+  </main>
+  <main class="container" id="plannerPage" hidden>
     <header class="header">
       <a class="brand" href="https://chambers.ie/" target="_blank" rel="noopener" aria-label="Visit Chambers Ireland">
         <img src="assets/chambers-ireland-logo-hq.png" alt="Chambers Ireland - Advancing business together">
       </a>
       <div class="header-actions">
+        <button class="btn" type="button" id="aboutPlannerBtn">About the planner</button>
         <button class="btn btn-tutorial" type="button" id="openTutorialBtn">Quick tutorial</button>
         <a class="btn btn-toolkit" href="https://chambers.ie/wp-content/uploads/2022/11/Chambers-Ireland-SDG-Toolkit-for-Business-2021-2.pdf" target="_blank" rel="noopener">Read the full toolkit</a>
         <button class="btn btn-primary" type="button" id="exportBtn" title="Download a PDF report to read, print or share; this is not an editable backup">Download PDF report</button>
@@ -2212,9 +2382,43 @@
         if (event.key === 'Escape' && !tutorialOverlay.hidden) closeTutorial(true);
       });
 
+    }
+
+    function maybeOpenTutorial() {
       let tutorialSeen = false;
       try { tutorialSeen = localStorage.getItem(TUTORIAL_SEEN_KEY) === 'seen'; } catch (error) {}
       if (!tutorialSeen) openTutorial();
+    }
+
+
+    /* Entering the planner does not alter saved progress or backup data. */
+    const landingPage = document.getElementById('landingPage');
+    const plannerPage = document.getElementById('plannerPage');
+
+    function enterPlanner(options = {}) {
+      landingPage.hidden = true;
+      plannerPage.hidden = false;
+      window.scrollTo(0, 0);
+      if (options.openBackup) {
+        document.getElementById('uploadProgressBtn').click();
+      } else if (options.offerTutorial) {
+        document.getElementById('openTutorialBtn').focus();
+        maybeOpenTutorial();
+      }
+    }
+
+    function setupLanding() {
+      document.querySelectorAll('[data-open-planner]').forEach(button => {
+        button.addEventListener('click', () => enterPlanner({ offerTutorial: true }));
+      });
+      document.getElementById('continuePlannerBtn').addEventListener('click', () => enterPlanner({ openBackup: true }));
+      document.getElementById('aboutPlannerBtn').addEventListener('click', () => {
+        plannerPage.hidden = true;
+        landingPage.hidden = false;
+        window.scrollTo(0, 0);
+        document.getElementById('landingTitle').focus({ preventScroll: true });
+      });
+      if (hasSavedPlanContent() || window.location.hash === '#planner') enterPlanner();
     }
 
     function setupEvents() {
@@ -2286,6 +2490,7 @@
     setupEvents();
     renderAll();
     setupTutorial();
+    setupLanding();
   </script>
 </body>
 </html>
