@@ -1646,6 +1646,35 @@
       .category-browser-card { transition: none; }
       .category-browser-card:hover { transform: none; }
     }
+
+    /* The full resources guide belongs on the welcome page, not inside the planner. */
+    .context-panel { grid-template-columns: minmax(0, 1fr); }
+    .landing-resources {
+      margin-top: 36px;
+      padding: clamp(23px, 4vw, 38px);
+      background: var(--chambers-blue);
+      color: white;
+      border-top: 6px solid var(--chambers-gold);
+    }
+    .landing-resources-header { max-width: 790px; margin-bottom: 20px; }
+    .landing-resources-kicker {
+      color: #f7ce58; text-transform: uppercase;
+      letter-spacing: .11em; font-size: .78rem; font-weight: 900;
+    }
+    .landing-resources h2 { margin-top: 7px; color: white; font-size: clamp(1.55rem,2.5vw,2rem); }
+    .landing-resources-header p:last-child { margin-top: 8px; color: #e0ecf8; font-size: .92rem; }
+    .landing-resources-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+    .landing-resource-card { padding: 20px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); }
+    .landing-resource-card a, .landing-resource-link {
+      display: inline; color: #ffe08a; font: inherit; font-size: .99rem;
+      font-weight: 900; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .landing-resource-link { border: 0; background: transparent; padding: 0; text-align: left; cursor: pointer; }
+    .landing-resource-card a:hover, .landing-resource-link:hover { color: #fff; }
+    .landing-resource-card p { margin-top: 10px; color: #edf4fc; font-size: .89rem; line-height: 1.55; }
+    .landing-resource-card p strong { color: #fff; }
+    @media (max-width: 810px) { .landing-resources-grid { grid-template-columns: 1fr; gap: 10px; } }
+    @media (max-width: 560px) { .landing-resources { padding: 21px 16px; } .landing-resource-card { padding: 16px; } }
   </style>
 </head>
 <body>
@@ -1733,6 +1762,28 @@
           <div class="landing-step"><span class="landing-step-num">3</span><div><strong>Build and save your plan</strong><p>Review your selected actions, download a PDF and save an editable backup to return to later.</p></div></div>
         </div>
       </section>
+
+      <section class="landing-resources" id="landingResources" aria-labelledby="resource-guide-heading">
+        <div class="landing-resources-header">
+          <p class="landing-resources-kicker">Make the most of these resources</p>
+          <h2 id="resource-guide-heading">Which resource should I use?</h2>
+          <p>You can start using the planner straight away. The two guides offer extra help if you need it.</p>
+        </div>
+        <div class="landing-resources-grid">
+          <article class="landing-resource-card">
+            <a href="https://chambers.ie/wp-content/uploads/2022/11/Chambers-Ireland-SDG-Toolkit-for-Business-2021-2.pdf" target="_blank" rel="noopener noreferrer">SDG Toolkit for Business (PDF)<span class="screen-reader-only"> (opens in a new tab)</span></a>
+            <p><strong>To understand and explore:</strong> Learn about the Goals and discover practical sustainability ideas for your business.</p>
+          </article>
+          <article class="landing-resource-card">
+            <a href="https://chambers.ie/wp-content/uploads/2023/10/SDG-Toolkit_Getting-Started-Workbook_300421.pdf" target="_blank" rel="noopener noreferrer">Getting Started Workbook (PDF)<span class="screen-reader-only"> (opens in a new tab)</span></a>
+            <p><strong>To decide where to begin:</strong> Involve colleagues, look at your starting point and identify priorities.</p>
+          </article>
+          <article class="landing-resource-card">
+            <button type="button" data-open-planner class="landing-resource-link">This online action planner</button>
+            <p><strong>To put ideas into action:</strong> Select steps that suit your business, track progress and download a PDF report or an editable copy.</p>
+          </article>
+        </div>
+      </section>
       <section class="landing-section" aria-labelledby="landingFaqTitle">
         <div class="landing-section-head">
           <p class="landing-section-kicker">Good to know</p>
@@ -1813,25 +1864,6 @@
         </div>
         <p class="planner-intro-note"><strong>Come back later:</strong> Your work saves automatically on this device and browser. To keep a backup or switch devices, choose <strong>Save a backup</strong>. To reopen that file, choose <strong>Open a backup</strong>. The PDF is for reading or printing, not for continuing your work.</p>
       </div>
-      <aside class="context-aside" aria-labelledby="resource-guide-heading">
-        <p class="context-aside-label">Make the most of these resources</p>
-        <h2 id="resource-guide-heading">Which resource should I use?</h2>
-        <p class="resource-guide-intro">You can start using this planner straight away. The two guides offer extra help if you need it.</p>
-        <div class="resource-guide">
-          <div class="resource-guide-item">
-            <a href="https://chambers.ie/wp-content/uploads/2022/11/Chambers-Ireland-SDG-Toolkit-for-Business-2021-2.pdf" target="_blank" rel="noopener noreferrer">SDG Toolkit for Business (PDF)<span class="screen-reader-only"> (opens in a new tab)</span></a>
-            <p><strong>To understand and explore:</strong> Learn about the Goals and discover practical sustainability ideas for your business.</p>
-          </div>
-          <div class="resource-guide-item">
-            <a href="https://chambers.ie/wp-content/uploads/2023/10/SDG-Toolkit_Getting-Started-Workbook_300421.pdf" target="_blank" rel="noopener noreferrer">Getting Started Workbook (PDF)<span class="screen-reader-only"> (opens in a new tab)</span></a>
-            <p><strong>To decide where to begin:</strong> Involve colleagues, look at your starting point and identify priorities.</p>
-          </div>
-          <div class="resource-guide-item">
-            <strong>This online action planner</strong>
-            <p><strong>To put ideas into action:</strong> Select steps that suit your business, track progress and download a PDF report or an editable copy.</p>
-          </div>
-        </div>
-      </aside>
     </section>
 
     <section class="panel category-browser" id="categoryBrowser" aria-labelledby="categoryBrowserTitle">
