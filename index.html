@@ -2411,14 +2411,18 @@
       document.querySelectorAll('[data-open-planner]').forEach(button => {
         button.addEventListener('click', () => enterPlanner({ offerTutorial: true }));
       });
-      document.getElementById('continuePlannerBtn').addEventListener('click', () => enterPlanner({ openBackup: true }));
+      document.getElementById('continuePlannerBtn').addEventListener('click', () => {
+        // Reopen locally saved work immediately; otherwise offer an editable backup.
+        enterPlanner({ openBackup: !hasSavedPlanContent() });
+      });
       document.getElementById('aboutPlannerBtn').addEventListener('click', () => {
         plannerPage.hidden = true;
         landingPage.hidden = false;
         window.scrollTo(0, 0);
         document.getElementById('landingTitle').focus({ preventScroll: true });
       });
-      if (hasSavedPlanContent() || window.location.hash === '#planner') enterPlanner();
+      // Always show the welcome / About the planner page first, including returning users.
+      // Saved plans remain in browser storage and are available after entering the planner.
     }
 
     function setupEvents() {
