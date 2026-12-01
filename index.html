@@ -1423,6 +1423,129 @@
       .landing-benefit-grid, .landing-steps-grid { grid-template-columns: 1fr; }
       .landing-cta { padding: 22px; }
     }
+
+    /* Compact coverage overview based only on the actions already selected. */
+    .sustainability-snapshot {
+      margin: 0 0 20px;
+      padding: 24px;
+      border-top: 5px solid var(--chambers-blue);
+    }
+    .snapshot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 25px;
+    }
+    .snapshot-eyebrow {
+      font-size: .74rem;
+      font-weight: 900;
+      color: var(--chambers-gold-dark);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .sustainability-snapshot h2 {
+      margin-top: 5px;
+      color: var(--chambers-blue);
+      font-size: clamp(1.22rem, 2.6vw, 1.6rem);
+      line-height: 1.2;
+    }
+    .snapshot-lead {
+      max-width: 680px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+    .snapshot-coverage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 0 0 auto;
+      min-width: 150px;
+      padding: 13px 17px;
+      background: var(--primary-soft);
+      color: var(--chambers-blue);
+      text-align: center;
+      border-bottom: 3px solid var(--chambers-gold);
+    }
+    .snapshot-coverage strong { font-size: 2rem; line-height: 1.05; font-weight: 900; }
+    .snapshot-coverage strong span { font-size: 1.05rem; font-weight: 700; }
+    .snapshot-coverage > span { margin-top: 5px; font-size: .78rem; font-weight: 700; }
+    .snapshot-statuses {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .snapshot-status {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 11px 7px;
+      font-size: .83rem;
+      color: var(--muted);
+    }
+    .snapshot-status + .snapshot-status { border-left: 1px solid var(--border); }
+    .snapshot-status strong { color: var(--chambers-blue); font-size: 1.08rem; }
+    .snapshot-areas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 15px;
+    }
+    .snapshot-area {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 10px;
+      padding: 12px 13px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+    }
+    .snapshot-area.included {
+      background: #fff;
+      border-left-color: var(--snapshot-accent);
+    }
+    .snapshot-indicator {
+      flex: 0 0 12px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #b1beca;
+    }
+    .snapshot-area.included .snapshot-indicator {
+      border-color: var(--snapshot-accent);
+      background: var(--snapshot-accent);
+    }
+    .snapshot-area-copy { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+    .snapshot-area-copy strong { color: var(--chambers-blue); font-size: .87rem; line-height: 1.32; }
+    .snapshot-area-copy span { margin-top: 4px; color: var(--muted); font-size: .78rem; line-height: 1.35; }
+    .snapshot-area-label { color: var(--muted); font-size: .73rem; font-weight: 700; white-space: nowrap; }
+    .snapshot-area.included .snapshot-area-label { color: var(--chambers-blue); }
+    .snapshot-note {
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .79rem;
+      line-height: 1.5;
+    }
+    @media (max-width: 800px) {
+      .snapshot-areas { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .sustainability-snapshot { padding: 17px; }
+      .snapshot-header { flex-direction: column; gap: 14px; }
+      .snapshot-coverage { align-self: flex-start; min-width: 142px; }
+      .snapshot-statuses { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .snapshot-status:nth-child(3) { border-left: 0; border-top: 1px solid var(--border); }
+      .snapshot-status:nth-child(4) { border-top: 1px solid var(--border); }
+      .snapshot-area { gap: 8px; padding: 11px; }
+      .snapshot-area-label { font-size: .69rem; }
+    }
   </style>
 </head>
 <body>
@@ -1885,6 +2008,27 @@
       return ACTIONS.filter(action => ACTIVE_STATUSES.includes(state.statuses[action.id]));
     }
 
+    function sustainabilitySnapshot() {
+  const selected = chosenActions();
+  const areas = Object.keys(CATEGORY_COLOURS).map(name => {
+    const matching = selected.filter(action => action.category === name);
+    return {
+      name,
+      count: matching.length,
+      statusCounts: Object.fromEntries(ACTIVE_STATUSES.map(status => [
+        status, matching.filter(action => state.statuses[action.id] === status).length
+      ]))
+    };
+  });
+  return {
+    areas,
+    represented: areas.filter(area => area.count > 0).length,
+    statusCounts: Object.fromEntries(ACTIVE_STATUSES.map(status => [
+      status, selected.filter(action => state.statuses[action.id] === status).length
+    ]))
+  };
+}
+
     function hasSavedPlanContent() {
       return Boolean(
         state.organisation.trim() ||
@@ -2008,6 +2152,54 @@
       `;
     }
 
+    function renderSustainabilitySnapshot() {
+  const snapshot = sustainabilitySnapshot();
+  return `
+    <section class="panel sustainability-snapshot" aria-labelledby="snapshotTitle">
+      <div class="snapshot-header">
+        <div>
+          <p class="snapshot-eyebrow">Your Sustainability Snapshot</p>
+          <h2 id="snapshotTitle">Areas represented in your plan</h2>
+          <p class="snapshot-lead">A quick view of where your selected ideas and actions sit across the planner's eight themes.</p>
+        </div>
+        <div class="snapshot-coverage">
+          <strong>${snapshot.represented}<span> of ${snapshot.areas.length}</span></strong>
+          <span>areas represented</span>
+        </div>
+      </div>
+      <div class="snapshot-statuses" aria-label="Selected action progress">
+        ${ACTIVE_STATUSES.map(status => `
+          <div class="snapshot-status">
+            <strong>${snapshot.statusCounts[status]}</strong>
+            <span>${status}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="snapshot-areas">
+        ${snapshot.areas.map(area => {
+          const statuses = ACTIVE_STATUSES
+            .filter(status => area.statusCounts[status] > 0)
+            .map(status => area.statusCounts[status] + ' ' + status.toLowerCase());
+          return `
+            <div class="snapshot-area ${area.count ? 'included' : ''}"
+                 style="--snapshot-accent: ${CATEGORY_COLOURS[area.name]}">
+              <span class="snapshot-indicator" aria-hidden="true"></span>
+              <div class="snapshot-area-copy">
+                <strong>${escapeHtml(area.name)}</strong>
+                <span>${area.count
+                  ? area.count + ' selected: ' + escapeHtml(statuses.join(', '))
+                  : 'No actions selected yet'}</span>
+              </div>
+              <span class="snapshot-area-label">${area.count ? 'In plan' : 'Explore'}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <p class="snapshot-note">An area is represented when you select at least one action, even if it is only marked Considering. This is a guide to the breadth of your plan, not a sustainability score, audit or certification.</p>
+    </section>
+  `;
+}
+
     function renderPlan() {
       const plan = document.getElementById('planContent');
       const chosen = chosenActions();
@@ -2022,6 +2214,7 @@
           <h2>My action plan</h2>
           <p>Considering lets you keep ideas visible without committing. Add an owner if useful and tick Ongoing commitment for activities that continue over time. Use the optional progress and impact prompts if they are useful. Entries stay saved in this browser; download your PDF to keep a copy.</p>
         </section>
+        ${renderSustainabilitySnapshot()}
         ${ACTIVE_STATUSES.map(status => {
           const actions = chosen.filter(action => state.statuses[action.id] === status);
           if (!actions.length) return '';
@@ -2320,6 +2513,7 @@
         if (!window.SDGActionPlanPDF?.download) throw new Error('PDF download is unavailable. Please refresh the page and try again.');
         window.SDGActionPlanPDF.download({
           organisation: state.organisation.trim(),
+          snapshot: sustainabilitySnapshot(),
           actions: selected.map(action => {
             const detail = state.details[action.id] || {};
             return {

@@ -119,9 +119,35 @@
       page.y -= 13;
     }
 
+    function writeSustainabilitySnapshot(input) {
+  const snapshot = input.snapshot;
+  if (!snapshot || !Array.isArray(snapshot.areas) || !snapshot.areas.length) return;
+  // Reserve room for the heading, 8 thematic rows, and the non-rating explanation.
+  ensureRoom(235);
+  rect(LEFT, page.y - 8, TEXT_WIDTH, 27, SOFT);
+  text('YOUR SUSTAINABILITY SNAPSHOT', LEFT + 10, page.y, 10.8, true, NAVY);
+  page.y -= 38;
+  write(snapshot.represented + ' of ' + snapshot.areas.length + ' areas represented in your plan',
+    {size: 10.2, bold: true, color: NAVY, after: 7});
+  snapshot.areas.forEach(area => {
+    const count = Number(area.count) || 0;
+    const prefix = count ? 'IN PLAN' : 'NOT SELECTED';
+    write(prefix + '  |  ' + (area.name || 'Unnamed area') +
+      (count ? '  |  ' + count + ' selected' : ''), {size: 8.7, color: count ? BODY : MUTED});
+  });
+  const statusCounts = snapshot.statusCounts || {};
+  write(['Considering', 'To do', 'In progress', 'Done']
+    .map(status => status + ': ' + (Number(statusCounts[status]) || 0)).join('   |   '),
+    {size: 8.1, color: NAVY, after: 5});
+  write('This snapshot shows areas with selected actions or ideas. It is not a sustainability score, audit or certification.',
+    {size: 8.1, color: MUTED, after: 8});
+  divider();
+}
+
     newPage(true);
     write('Organisation: ' + (input.organisation || 'Not provided'), {size: 10.8, bold: true, color: NAVY, after: 5});
     write('Prepared: ' + new Date().toLocaleDateString('en-IE') + '    |    Selected actions: ' + selected.length, {size: 9.3, color: MUTED, after: 13});
+    writeSustainabilitySnapshot(input);
 
     let actionNumber = 0;
     for (const status of ['Considering', 'To do', 'In progress', 'Done']) {
