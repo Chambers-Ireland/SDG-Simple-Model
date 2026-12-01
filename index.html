@@ -1770,6 +1770,31 @@
       </div>
     </header>
 
+    <section class="backup-panel" aria-labelledby="backupHeading">
+      <h2 id="backupHeading">Your work saves automatically</h2>
+      <p>Return to this page on the same browser and device to continue. If you want a backup or need another computer, use these buttons:</p>
+      <div class="backup-options">
+        <div class="backup-option">
+          <button class="btn btn-clear" type="button" id="saveProgressBtn" disabled title="Download a file to keep or share your plan">Save a backup</button>
+          <p>Keep a copy or send it to a colleague.</p>
+        </div>
+        <div class="backup-option">
+          <button class="btn" type="button" id="uploadProgressBtn" title="Choose the backup file you downloaded from this planner">Open a backup</button>
+          <p>Choose your saved file to carry on.</p>
+        </div>
+      </div>
+      <input type="file" id="progressFileInput" accept=".json,application/json" hidden>
+      <div class="backup-feedback" id="backupFeedback" role="status" aria-live="polite" hidden>
+        <strong>Your backup download has started.</strong> Look for this file in your Downloads folder:
+        <span class="backup-filename" id="backupFileName"></span>
+        <strong>This is the correct file</strong> to use with <strong>Open a backup</strong>. Keep it safe. The PDF report is for printing, not continuing your work.
+      </div>
+    </section>
+
+    <aside class="contact-banner" aria-label="Contact Chambers Ireland">
+      <p><strong>Want to get in touch?</strong> For commercial opportunities or information about Chambers Ireland's work nationally and through local Chambers, email <a href="mailto:info@chambers.ie">info@chambers.ie</a>.</p>
+    </aside>
+
     <section class="context-panel" aria-labelledby="page-title">
       <div class="context-copy">
         <p class="eyebrow">Chambers Ireland | Practical support for businesses</p>
@@ -1822,27 +1847,6 @@
         </div>
       </div>
       <div class="category-browser-grid" id="categoryBrowserGrid" role="group" aria-label="Choose one of eight sustainability areas"></div>
-    </section>
-
-    <section class="backup-panel" aria-labelledby="backupHeading">
-      <h2 id="backupHeading">Your work saves automatically</h2>
-      <p>Return to this page on the same browser and device to continue. If you want a backup or need another computer, use these buttons:</p>
-      <div class="backup-options">
-        <div class="backup-option">
-          <button class="btn btn-clear" type="button" id="saveProgressBtn" disabled title="Download a file to keep or share your plan">Save a backup</button>
-          <p>Keep a copy or send it to a colleague.</p>
-        </div>
-        <div class="backup-option">
-          <button class="btn" type="button" id="uploadProgressBtn" title="Choose the backup file you downloaded from this planner">Open a backup</button>
-          <p>Choose your saved file to carry on.</p>
-        </div>
-      </div>
-      <input type="file" id="progressFileInput" accept=".json,application/json" hidden>
-      <div class="backup-feedback" id="backupFeedback" role="status" aria-live="polite" hidden>
-        <strong>Your backup download has started.</strong> Look for this file in your Downloads folder:
-        <span class="backup-filename" id="backupFileName"></span>
-        <strong>This is the correct file</strong> to use with <strong>Open a backup</strong>. Keep it safe. The PDF report is for printing, not continuing your work.
-      </div>
     </section>
 
     <div class="tutorial-overlay" id="tutorialOverlay" hidden>
@@ -1933,10 +1937,6 @@
         </div>
       </section>
     </div>
-
-    <aside class="contact-banner" aria-label="Contact Chambers Ireland">
-      <p><strong>Want to get in touch?</strong> For commercial opportunities or information about Chambers Ireland's work nationally and through local Chambers, email <a href="mailto:info@chambers.ie">info@chambers.ie</a>.</p>
-    </aside>
 
     <section class="panel overview" aria-label="Your checklist overview">
       <div class="org-field">
