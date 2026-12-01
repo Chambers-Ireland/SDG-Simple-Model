@@ -1388,6 +1388,20 @@
     .landing-cta p { margin-top: 5px; color: var(--muted); }
     .landing-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding-top: 27px; color: var(--muted); font-size: .83rem; }
     .landing-footer a { color: var(--chambers-blue); font-weight: 900; }
+
+    /* Explain browser-only plan storage separately from anonymous site analytics. */
+    .landing-privacy-note {
+      display: flex; align-items: flex-start; gap: 16px; margin-top: 16px; padding: 19px 24px;
+      background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--teal);
+      box-shadow: 0 5px 18px rgba(13,62,118,.045);
+    }
+    .landing-privacy-symbol {
+      display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px;
+      border-radius: 50%; background: #e8f7f5; color: #16675f; font-size: 1.25rem; font-weight: 900;
+    }
+    .landing-privacy-note h2 { color: var(--chambers-blue); font-size: 1.1rem; line-height: 1.3; }
+    .landing-privacy-note p { margin-top: 5px; color: #46596c; font-size: .94rem; line-height: 1.6; }
+    .landing-privacy-note a { color: var(--chambers-blue); font-weight: 900; text-underline-offset: 3px; }
     @media (max-width: 900px) {
       .landing-hero { grid-template-columns: 1fr; }
       .landing-hero-aside { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); }
@@ -1402,6 +1416,7 @@
       .landing-hero h1 { font-size: clamp(2.15rem,8.8vw,3.3rem); }
       .landing-hero-aside { padding: 20px; }
       .landing-example-card { padding: 22px; }
+      .landing-privacy-note { gap: 12px; padding: 17px; }
       .landing-hero-actions, .landing-hero-actions .btn { width: 100%; }
       .landing-hero-actions .btn { text-align: center; }
       .landing-section { padding-top: 34px; }
@@ -1452,6 +1467,14 @@
           </div>
         </aside>
       </section>
+
+      <aside class="landing-privacy-note" aria-labelledby="landingPrivacyTitle">
+        <span class="landing-privacy-symbol" aria-hidden="true">&#10003;</span>
+        <div>
+          <h2 id="landingPrivacyTitle">Your plan stays yours.</h2>
+          <p>The business name, actions, progress and notes you enter are saved in your browser, not sent to Chambers Ireland or included in our website analytics. We use cookie-free analytics to measure general website visits, and browser storage to remember your work. <a href="/privacy.html">How your information is handled</a>.</p>
+        </div>
+      </aside>
       <section class="landing-section" id="why-use-planner" aria-labelledby="landingWhyTitle">
         <div class="landing-section-head">
           <p class="landing-section-kicker">Why use the planner?</p>
@@ -1496,6 +1519,7 @@
           <details><summary>Do I need sustainability expertise?</summary><p>No. The planner is designed to help businesses get started with practical actions. You choose what is relevant and how much detail to include.</p></details>
           <details><summary>Do I have to complete every suggested action?</summary><p>Not at all. The suggestions are guidance, not a checklist you must complete. Select the actions that suit your business.</p></details>
           <details><summary>Can I save my work and return later?</summary><p>Yes. Your work saves in this browser on this device. You can also download an editable backup and open it later or on another device. A PDF is for sharing or printing, not reopening your work.</p></details>
+          <details><summary>Can Chambers Ireland see what I enter?</summary><p>No. The organisation name, selected actions and notes stay in your browser unless you choose to share a downloaded file yourself. Website analytics measure visits, not the information you enter. <a href="/privacy.html">Read our privacy and browser storage information</a>.</p></details>
           <details><summary>Is this an audit or certification?</summary><p>No. It is a voluntary planning tool to help you recognise progress and identify practical next steps. It does not certify your business.</p></details>
         </div>
       </section>
